@@ -1,4 +1,5 @@
-"""Run once on your own computer to let the site read your Strava rides."""
+"""Run once on your own computer to let the site read your Strava rides. Edit to Commit & Push to GitHub, then delete this file. It will not be used again."""
+
 import getpass
 import http.server
 import json
