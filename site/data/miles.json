@@ -1,8 +1,8 @@
 {
   "since": "2026-12-15",
-  "miles": null,
-  "rides": null,
-  "longest_miles": null,
-  "updated": null,
-  "source": null
+  "miles": 228.6,
+  "rides": 26,
+  "longest_miles": 25.2,
+  "updated": "2026-12-25T18:28:32+00:00",
+  "source": "strava"
 }
