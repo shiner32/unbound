@@ -136,7 +136,7 @@ $('share').onclick = async () => {
   const url = location.href.split('#')[0];
   try {
     if (navigator.share) {
-      await navigator.share({title: document.title, text: "I'm riding 200 miles with my dad, who beat cancer, to raise money for the American Cancer Society.", url});
+      await navigator.share({title: document.title, text: "My dad and I are riding UNBOUND Gravel to raise money for the American Cancer Society.", url});
     } else {
       await navigator.clipboard.writeText(url);
       $('shared').textContent = 'Link copied. Thank you!';

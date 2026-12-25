@@ -48,7 +48,6 @@ nav strong{font-size:18px}
 .prose{max-width:37em;font-size:19px}
 .prose p+p{margin-top:1em}
 .prose .lead{font:600 clamp(23px,2.6vw,31px)/1.3 Poppins,Arial,sans-serif;color:var(--blue)}
-.sign{font:600 24px Poppins,Arial,sans-serif}
 #photo{margin:0;grid-column:1;grid-row:2}
 .story:has(#photo:not([hidden])) .prose{grid-row:1/3;grid-column:2}
 .story:has(#photo[hidden]){grid-template-columns:minmax(0,40em);justify-content:center}
