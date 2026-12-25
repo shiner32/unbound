@@ -1,8 +1,73 @@
 {
   "since": "2026-12-15",
-  "miles": 228.6,
-  "rides": 26,
+  "miles": 238.6,
+  "rides": 27,
   "longest_miles": 25.2,
-  "updated": "2026-12-25T18:28:32+00:00",
+  "days": [
+    {
+      "date": "2026-12-25",
+      "rides": 1,
+      "miles": 10.0,
+      "seconds": 1996,
+      "mph": 18.1,
+      "watts": 137,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-24",
+      "rides": 11,
+      "miles": 100.4,
+      "seconds": 17152,
+      "mph": 21.1,
+      "watts": 188,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-23",
+      "rides": 1,
+      "miles": 22.1,
+      "seconds": 3617,
+      "mph": 22.0,
+      "watts": 169,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-22",
+      "rides": 3,
+      "miles": 21.3,
+      "seconds": 3514,
+      "mph": 21.8,
+      "watts": 213,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-21",
+      "rides": 6,
+      "miles": 45.1,
+      "seconds": 7871,
+      "mph": 20.6,
+      "watts": 195,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-19",
+      "rides": 4,
+      "miles": 25.9,
+      "seconds": 4565,
+      "mph": 20.4,
+      "watts": 195,
+      "watts_estimated": false
+    },
+    {
+      "date": "2026-12-16",
+      "rides": 1,
+      "miles": 13.9,
+      "seconds": 2711,
+      "mph": 18.4,
+      "watts": 181,
+      "watts_estimated": false
+    }
+  ],
+  "updated": "2026-12-25T20:28:33+00:00",
   "source": "strava"
 }
