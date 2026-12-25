@@ -34,7 +34,7 @@ Strava requires a **paid subscription** to create an API app. Without one, use "
 
 Never put these values in a file here. The repository is public.
 
-Strava's API agreement (https://www.strava.com/legal/api) says a user's data may only be shown to that user, and it isn't clear about someone publishing their own totals. This site shares only totals, but you can ask developers@strava.com to be sure.
+Strava's API agreement (https://www.strava.com/legal/api) says a user's data may only be shown to that user, and it isn't clear about someone publishing their own totals. This site shares only overall and daily totals (distance, moving time, speed and power), never routes, start times or locations, but you can ask developers@strava.com to be sure.
 
 ## Updating miles by hand
 

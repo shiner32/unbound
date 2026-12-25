@@ -112,6 +112,46 @@ function showMiles(data) {
     $('credit').textContent = `Miles last synced ${day}. Powered by Strava.`;
   }
 }
+function showDays(days) {
+  if (!days || !days.length) return;
+  const make = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+  const time = s => {
+    const m = Math.round(s / 60);
+    return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${m % 60}m`;
+  };
+  $('days').replaceChildren(...days.map(d => {
+    const li = document.createElement('li'), dl = document.createElement('dl');
+    const [y, m, day] = d.date.split('-').map(Number);   // built by hand so time zones can't shift it
+    const title = new Date(y, m - 1, day).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+    const dist = make('p', `${d.miles.toFixed(1)} `);
+    dist.className = 'dist';
+    dist.append(make('small', 'miles'));
+    for (const [label, value] of [
+      ['Time', time(d.seconds)],
+      ['Avg speed', d.mph == null ? '–' : `${d.mph.toFixed(1)} mph`],
+      ['Avg power', d.watts == null ? '–' : `${d.watts} W${d.watts_estimated ? '*' : ''}`]
+    ]) {
+      const div = document.createElement('div');
+      div.append(make('dt', label), make('dd', value));
+      dl.append(div);
+    }
+    li.append(make('h3', title), dist, dl);
+    return li;
+  }));
+  $('est').hidden = !days.some(d => d.watts_estimated);
+  $('daily').hidden = false;
+
+  const list = $('days');
+  const update = () => {
+    $('newer').disabled = list.scrollLeft < 5;
+    $('older').disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 5;
+  };
+  const move = dir => list.scrollBy({left: dir * list.clientWidth * .8, behavior: calm ? 'auto' : 'smooth'});
+  $('newer').onclick = () => move(-1);
+  $('older').onclick = () => move(1);
+  list.addEventListener('scroll', update, {passive: true});
+  new ResizeObserver(update).observe(list);
+}
 function noMiles(message) {
   $('miles').textContent = '–';
   $('miles-sr').textContent = 'Mileage not available yet';
@@ -122,6 +162,7 @@ fetch('data/miles.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     showStats(data);
+    showDays(data.days);
     if (typeof data.miles === 'number') showMiles(data);
     else noMiles('My first miles will show up here soon.');
   })

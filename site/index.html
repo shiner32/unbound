@@ -49,6 +49,18 @@
 <main>
   <section class="stats" id="stats" aria-label="Training so far"></section>
 
+  <section class="daily" id="daily" aria-labelledby="daily-title" hidden>
+    <div class="daily-head">
+      <h2 id="daily-title">Day by day</h2>
+      <div class="arrows">
+        <button id="newer" type="button" aria-label="Newer days">&#8592;</button>
+        <button id="older" type="button" aria-label="Older days">&#8594;</button>
+      </div>
+    </div>
+    <ol id="days" tabindex="0" aria-label="Daily ride totals, newest first"></ol>
+    <p id="est" hidden>* Includes power estimated by Strava</p>
+  </section>
+
   <section class="story">
     <h2>Why I'm riding</h2>
     <div class="prose">

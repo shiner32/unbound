@@ -1,6 +1,6 @@
 """Add up cycling miles from Strava and save the totals to site/data/miles.json.
 
-Runs in GitHub Actions. Only totals are published: no routes, times or locations.
+Runs in GitHub Actions. Only overall and daily totals are published: no routes, start times or locations.
 """
 import json
 import os
@@ -81,14 +81,42 @@ def fetch_activities(token):
         page += 1
 
 
+def daily(rides):
+    """One entry per day ridden, newest first."""
+    days = {}
+    for a in rides:
+        days.setdefault(a["start_date_local"][:10], []).append(a)
+    result = []
+    for date, group in sorted(days.items(), reverse=True):
+        miles = sum(a["distance"] for a in group) / METERS_PER_MILE
+        seconds = sum(a["moving_time"] for a in group)
+        # Longer rides count for more. Rides without power are left out of the average.
+        powered = [a for a in group if a.get("average_watts") and a["moving_time"]]
+        powered_seconds = sum(a["moving_time"] for a in powered)
+        result.append({
+            "date": date,
+            "rides": len(group),
+            "miles": round(miles, 1),
+            "seconds": seconds,
+            "mph": round(miles / (seconds / 3600), 1) if seconds else None,
+            "watts": round(sum(a["average_watts"] * a["moving_time"] for a in powered) / powered_seconds)
+                     if powered else None,
+            # Strava estimates power when a ride has no power meter
+            "watts_estimated": any(not a.get("device_watts") for a in powered),
+        })
+    return result
+
+
 def summarize(activities):
-    rides = [a["distance"] / METERS_PER_MILE for a in activities
+    rides = [a for a in activities
              if a["sport_type"] in SPORTS and a["start_date_local"][:10] >= START]
+    miles = [a["distance"] / METERS_PER_MILE for a in rides]
     return {
         "since": START,
-        "miles": round(sum(rides), 1),
+        "miles": round(sum(miles), 1),
         "rides": len(rides),
-        "longest_miles": round(max(rides, default=0), 1),
+        "longest_miles": round(max(miles, default=0), 1),
+        "days": daily(rides),
     }
 
 
