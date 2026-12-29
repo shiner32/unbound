@@ -1,9 +1,18 @@
 {
   "since": "2026-12-15",
-  "miles": 325.2,
-  "rides": 30,
+  "miles": 360.3,
+  "rides": 31,
   "longest_miles": 45.1,
   "days": [
+    {
+      "date": "2026-12-29",
+      "rides": 1,
+      "miles": 35.1,
+      "seconds": 5377,
+      "mph": 23.5,
+      "watts": 183,
+      "watts_estimated": false
+    },
     {
       "date": "2026-12-28",
       "rides": 1,
@@ -95,6 +104,6 @@
       "watts_estimated": false
     }
   ],
-  "updated": "2026-12-29T03:42:09+00:00",
+  "updated": "2026-12-29T21:50:34+00:00",
   "source": "strava"
 }
